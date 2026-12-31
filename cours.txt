@@ -1,0 +1,385 @@
+@part Voir | Ce que l'œil fait avant toi.
+# composer | Composer | Quatre règles pour ranger une page
+lead: Un visiteur donne trois secondes à ton affiche. En trois secondes, on ne lit pas : on regarde où ça accroche.
+but: Corriger une mise en page avec quatre leviers.
+prep: Rien.
+@sim hero
+Désactive tout, puis remets les règles une par une. **Rien n'est ajouté, tout est rangé.** Les mots sont les mêmes du début à la fin.
+@table Règle | Idée | Erreur courante
+Contraste | Deux choses différentes doivent l'être franchement | Un titre à 14 points, un texte à 12
+Alignement | Chaque bord tombe sur une ligne partagée | Tout centrer
+Proximité | Ce qui va ensemble est proche | Le même espace partout
+Répétition | Les mêmes choix reviennent | Une police par paragraphe
+@end
+## Hiérarchie
+Plisse les yeux. Ce qui reste visible est lu en premier. Il faut **un** élément dominant, deux ou trois secondaires, et le reste. Si tout est important, rien ne l'est.
+## La grille
+Divise la largeur en colonnes égales, 12 pour un écran, 6 pour une page, avec une marge entre elles. Chaque bloc occupe un nombre entier de colonnes. La grille ne se voit pas, mais son absence se sent.
+> **Le vide travaille.** L'espace autour d'un titre l'agrandit mieux que dix points de plus. Le réflexe du débutant est de remplir. Résiste.
+? Une affiche a un titre, un logo et une date de la même taille. Que faire ? | Choisir. Pour un événement : titre énorme, date moyenne, logo petit.
+? Comment montrer que trois lignes forment un groupe, sans cadre ? | Les rapprocher, et laisser plus d'espace autour que dedans.
+# typo | Les lettres | Choisir, régler, laisser respirer
+lead: Presque tout ce qu'on lit est du simple texte. Le régler prend cinq minutes et change tout.
+but: Régler taille, interligne et longueur de ligne.
+prep: Composer.
+@sim lignes
+Trop longue, l'œil se perd au retour. Trop serrée, les lignes se mélangent. **45 à 75 signes par ligne, interligne de 1,4 à 1,6** : on lit sans y penser.
+@table Famille | Allure | Emploi
+Avec empattements | Garamond, Source Serif | Livres, longs textes
+Sans empattements | Inter, Helvetica | Écrans, signalétique
+Chasse fixe | JetBrains Mono | Code, tableaux de nombres
+De titre | Très typées | Un titre. Jamais un paragraphe
+@end
+## Une échelle, pas des tailles au hasard
+Multiplie toujours par le même nombre : 16, 20, 25, 31, 39 (× 1,25). Quatre tailles suffisent à une page.
+## Les détails qui se voient
+- **Deux polices** au plus, ou une seule en deux graisses.
+- Aligne à gauche. Le texte justifié creuse des trous quand la colonne est étroite.
+- Pas de paragraphes en capitales : on lit moins vite, car tous les mots ont la même forme.
+- En français : espace insécable avant `: ; ? !`, guillemets « », accents aussi sur les capitales. À LA CARTE n'est pas A LA CARTE.
+> Une police a une **licence**. Celles de Google Fonts sont libres. Une police trouvée « gratuite » sur un site ne l'est souvent que pour un usage personnel.
+? Un écran affiche 120 signes par ligne. Deux corrections ? | Réduire la largeur du bloc, ou agrandir le texte. Pas l'inverse.
+? Pourquoi une chasse fixe dans un tableau de nombres ? | Les unités tombent sous les unités : on compare d'un coup d'œil.
+
+@part Couleur | Trois nombres, et beaucoup de pièges.
+# modeles | Les modèles | RVB, CMJN, TSL, OKLCH
+lead: Un écran part du noir et ajoute de la lumière. Une imprimante part du blanc et en retire. Le même rouge n'existe pas des deux côtés.
+but: Choisir le bon modèle et construire une palette.
+prep: Composer.
+@table Modèle | Nombres | Pour
+RVB | Lumière rouge, verte, bleue | Écrans
+CMJN | Encre cyan, magenta, jaune, noire | Impression
+TSL | Teinte, saturation, luminosité | Pratique, mais trompeur
+OKLCH | Clarté, vivacité, teinte **perçues** | Créer des palettes
+@end
+Code hexadécimal : `#0f766e` donne rouge 15, vert 118, bleu 110, sur 255.
+= C = 1 - R, \quad M = 1 - V, \quad J = 1 - B, \qquad N = \min(C, M, J)
+Cette formule est une idée, pas une conversion. La vraie passe par un **profil ICC**, propre à l'encre et au papier.
+@code couleur.py
+@code 02_palette.py
+@img palette.webp | Une seule couleur de départ, neuf clartés régulières, puis une voisine et une opposée.
+En TSL, jaune et bleu ont « 50 % de luminosité ». Pour l'œil, l'un est presque blanc et l'autre presque noir. Voilà pourquoi une palette faite en TSL semble toujours bancale.
+## Une palette qui marche
+**60 % de neutre, 30 % de couleur principale, 10 % d'accent.** L'accent ne sert qu'à ce qu'il faut voir. S'il est partout, il n'est nulle part.
+> Le bleu vif de ton écran n'existe pas en encre. Demande toujours une **épreuve** avant d'imprimer mille exemplaires.
+? `#ff0000` en CMJN naïf ? | C 0, M 100, J 100, N 0.
+? Pourquoi du noir en plus de C, M et J ? | Leur mélange donne un brun boueux et détrempe le papier. Et le noir coûte moins cher.
+# contraste | Lisible par tous | Contraste et daltonisme
+lead: Environ un homme sur douze distingue mal le rouge du vert. Ton « rouge = panne, vert = OK » ne lui dit rien.
+but: Mesurer un contraste et vérifier une palette.
+prep: Les modèles.
+= \text{rapport} = \frac{L_{clair} + 0{,}05}{L_{fonce} + 0{,}05} \qquad L = 0{,}2126\,R + 0{,}7152\,V + 0{,}0722\,B
+$R$, $V$, $B$ sont ici des lumières réelles, pas les nombres du fichier. Le vert compte dix fois plus que le bleu.
+@sim lisible
+@code 01_contraste.py
+**4,5 pour un texte, 3 pour un gros titre ou une icône** : c'est le niveau AA des règles WCAG. Dehors, en plein soleil, vise bien plus.
+@code 03_daltonisme.py
+@img daltonisme.webp | En haut, vision courante. En bas, sans cônes verts : la première paire devient une seule couleur.
+La première paire disparaît. Les deux autres tiennent : bleu contre orange, ou **clair contre foncé**.
+> La règle qui règle tout : **ne dis jamais rien par la couleur seule.** Ajoute une forme, un mot, une icône. Et teste en noir et blanc.
+? Blanc sur orange : 2,5. Deux solutions ? | Écrire en noir, ou foncer l'orange.
+? Un voyant de robot passe du vert au rouge. Comment aider tout le monde ? | Clignotement différent, position différente, ou mot affiché.
+
+@part Pixels | L'image en petits carrés.
+# resolution | La résolution | Combien de pixels faut-il ?
+lead: « Envoie-moi le logo en 300 dpi. » Cette phrase seule ne veut rien dire. Il manque la taille.
+but: Calculer une taille d'image pour un support.
+prep: Rien.
+= \text{pixels} = \frac{\text{taille en mm}}{25{,}4} \times \text{ppp}
+@code 04_resolution.py
+Une bâche de 4 mètres demande moins de pixels qu'un A0. **On la regarde de loin** : à 10 mètres, l'œil ne voit pas plus de 9 points par pouce.
+@table Terme | Sens
+Définition | Nombre de pixels : 4000 × 3000
+Résolution | Pixels par pouce, une fois imprimé
+Profondeur | Bits par couleur : 8 donnent 256 niveaux
+@end
+> Agrandir une petite image **n'ajoute aucun détail**. Les outils par intelligence artificielle en inventent : joli pour un décor, interdit pour une mesure ou une preuve.
+? Une photo de 1200 × 800, imprimée à 300 ppp ? | Environ 10 × 6,8 cm.
+? Changer 72 en 300 dans le fichier, sans toucher aux pixels ? | L'image ne change pas : elle s'imprime seulement plus petite.
+# formats | Les formats | PNG, JPEG, WebP, SVG, PDF
+lead: Le même dessin pèse un demi-kilo-octet ou seize. Le bon format dépend de ce qu'il y a dans l'image.
+but: Choisir un format et régler une compression.
+prep: La résolution.
+@code 05_formats.py
+Regarde les deux colonnes. Pour la **photo**, JPEG est cinq fois plus léger que PNG. Pour le **dessin**, c'est l'inverse, et JPEG salit en plus les bords.
+@table Contenu | Format
+Photo sur le web | WebP, ou JPEG qualité 75 à 85
+Capture d'écran, schéma en pixels | PNG ou WebP sans perte
+Logo, icône, plan | **SVG**
+Photo à retoucher | Format du logiciel, ou TIFF
+Document à imprimer | PDF/X
+@end
+## Comment JPEG triche
+Il sépare clarté et couleur, coupe l'image en carrés de 8 × 8, et jette d'abord les détails fins que l'œil voit mal. À qualité trop basse, les carrés apparaissent. PNG, lui, ne jette rien : il repère les répétitions.
+> **Garde toujours l'original.** Chaque enregistrement en JPEG perd un peu : après vingt, l'image du programme est nettement abîmée. On travaille dans le format du logiciel, on exporte à la fin.
+? Une page web met 8 secondes à charger, avec cinq photos de 6 Mo. | Réduis-les à la taille affichée (1600 pixels suffisent), puis WebP qualité 80 : environ 200 Ko chacune.
+# calques | Calques et retouche | Modifier sans détruire
+lead: Gommer un fond, c'est définitif. Le cacher avec un masque, c'est réversible. Le métier tient dans cette nuance.
+but: Utiliser masques, réglages et modes de fusion.
+prep: Les formats.
+= C = \alpha\,C_{dessus} + (1-\alpha)\,C_{dessous}
+@code 06_calques.py
+@img fusion.webp | Le même disque orange : normal, produit, écran, incrustation.
+@table Mode | Effet | Sert à
+Produit | Assombrit toujours | Ombres, trait scanné
+Écran | Éclaircit toujours | Lumières, reflets
+Incrustation | Renforce le contraste | Textures
+@end
+Le dernier résultat surprend : 50 % de blanc devrait donner 188, pas 128. La plupart des logiciels mélangent les nombres du fichier et non la lumière. D'où ces bords sombres entre deux couleurs vives.
+## Retoucher dans l'ordre
+- **Recadrer** et redresser.
+- **Lumière** : niveaux, puis courbes. Regarde l'histogramme : il ne doit pas s'écraser contre un bord.
+- **Couleur** : la balance des blancs, sur un gris connu.
+- **Nettoyer** : poussières, avec le tampon, sur un calque à part.
+- **Netteté** en dernier, à la taille finale.
+> Pour un rapport scientifique, **annonce chaque retouche**. Régler la lumière de toute l'image est admis. En changer une partie ou effacer un objet, c'est falsifier.
+? Comment détourer un objet sans risque ? | Une sélection transformée en **masque** : noir cache, blanc montre, gris laisse deviner. On peut toujours revenir.
+
+@part Vecteurs | L'image en formules.
+# bezier | La courbe de Bézier | Quatre points pour tout dessiner
+lead: Une aile de voiture, la lettre « a », le trajet d'un bras de robot : la même courbe, née chez Citroën et Renault vers 1960.
+but: Dessiner avec des poignées et comprendre l'algorithme.
+prep: Rien.
+@sim bezier
+Deux points d'arrivée, deux **poignées**. La courbe part vers la première et arrive depuis la seconde. Fais glisser $t$ : elle naît de simples milieux, répétés trois fois.
+= B(t) = (1-t)^3 P_0 + 3(1-t)^2 t\,P_1 + 3(1-t)\,t^2 P_2 + t^3 P_3
+@code 07_bezier.py
+Une poignée de 0,5523 fois le rayon imite un quart de cercle à moins de 0,03 %. C'est ainsi que ton logiciel dessine les cercles.
+## Dessiner proprement
+- **Peu de points.** Place-les aux extrêmes : haut, bas, gauche, droite.
+- Poignées horizontales ou verticales, quand c'est possible.
+- Pour un raccord lisse, les deux poignées d'un point sont **alignées**.
+- Entraîne-toi en repassant sur un « S ». Quatre ou cinq points suffisent.
+? Pourquoi la courbe ne passe-t-elle pas par ses poignées ? | Elles donnent seulement une direction et une force. La courbe reste dans le quadrilatère formé par les quatre points.
+? Que vaut $B(0{,}5)$ ? | $(P_0 + 3P_1 + 3P_2 + P_3)/8$.
+# svg | SVG | Un dessin qu'on peut lire
+lead: 337 octets pour un robot. Net sur une montre, net sur un camion. Et modifiable avec un éditeur de texte.
+but: Écrire une icône en SVG.
+prep: Bézier.
+@snippet Les bases
+<svg viewBox="0 0 24 24">                          la feuille : 24 sur 24
+  <rect x="5" y="9" width="14" height="10" rx="2"/>  rectangle arrondi
+  <circle cx="12" cy="4" r="1"/>                     disque
+  <path d="M12 9 V5 M4 4 L8 8 C8 12 12 12 12 8 Z"/>  tracé libre
+</svg>
+@end
+Dans un tracé : `M` se déplacer, `L` droite, `H` et `V` horizontale et verticale, `C` courbe de Bézier, `A` arc, `Z` fermer. Une minuscule compte depuis le point actuel. **L'axe y descend.**
+@code 08_svg.py
+@img icones.svg | Trois icônes, un seul style : même grille de 24, même trait de 2, mêmes bouts ronds.
+## Une famille d'icônes
+Ce qui la rend cohérente : **même grille, même épaisseur, mêmes arrondis, même niveau de détail**. Teste-la à 16 pixels. Si on ne reconnaît plus l'objet, simplifie.
+@table Outil libre | Pour
+Inkscape | Dessin vectoriel
+GIMP, Krita | Retouche, peinture
+Scribus | Mise en page pour l'impression
+Penpot | Maquettes d'écran
+@end
+? Pourquoi une photo en SVG est-elle une mauvaise idée ? | Il faudrait des milliers de formes. Le vecteur décrit des contours, pas une texture.
+? Écris un triangle plein dans une feuille 24 × 24. | `<path d="M12 4 L21 20 H3 Z"/>`
+# imprimer | Pour l'imprimeur | Fond perdu, CMJN, PDF
+lead: L'affiche est superbe à l'écran. Elle revient avec un liseré blanc, des couleurs ternes et une police remplacée. Tout était évitable.
+but: Préparer un fichier d'impression sans surprise.
+prep: Les modèles. La résolution.
+@table Zone | Mesure | Rôle
+Fond perdu | 3 mm dehors | La lame n'est jamais parfaite : la couleur doit dépasser
+Format fini | 210 × 297 | Là où on coupe
+Zone sûre | 5 mm dedans | Aucun texte au-delà
+@end
+## Avant d'envoyer
+- Couleurs en **CMJN**, avec le profil donné par l'imprimeur.
+- Images à **300 ppp**, à la taille réelle.
+- **Polices intégrées**, ou textes changés en tracés.
+- Petit texte noir en **noir seul** (0, 0, 0, 100). En quatre encres, le moindre décalage le rend flou.
+- Encre totale sous 300 %, sinon le papier gondole.
+- Export en **PDF/X**. Ouvre-le ailleurs, et relis-le.
+> Fais relire par quelqu'un qui n'a jamais vu le texte. Toi, tu lis ce que tu voulais écrire. Vérifie en premier **la date, le lieu, le prix et le numéro de téléphone**.
+## Les papiers
+Grammage : 80 g/m² pour une copie, 135 pour une affiche, 300 pour une carte. **Couché** : couleurs vives, reflets. **Non couché** : plus doux, on peut écrire dessus.
+? Un A5 (148 × 210) avec fond perdu : quelle taille de document ? | 154 × 216 mm.
+
+@part Informer | Montrer des données, expliquer un objet.
+# graphiques | Graphiques honnêtes | Dire vrai, vite
+lead: Mêmes chiffres, deux images. L'une montre quatre robots équivalents. L'autre, un triomphe.
+but: Choisir un graphique et repérer les tromperies.
+prep: Lisible par tous.
+@sim axe
+@code 11_graphiques.py
+@img graphiques.webp | À gauche, un axe coupé, quatre couleurs sans raison, un titre qui crie. À droite, les mêmes nombres.
+**Une barre commence à zéro.** Toujours : c'est sa longueur qui parle. Une courbe, elle, peut commencer ailleurs, si l'axe le dit clairement.
+@table Question | Graphique
+Qui est le plus grand ? | Barres horizontales, triées
+Comment ça évolue ? | Courbe
+Y a-t-il un lien ? | Nuage de points
+Quelle part du tout ? | Une barre empilée. Camembert : trois parts au plus
+Comment c'est réparti ? | Histogramme, boîte à moustaches
+Une seule valeur ? | Écris-la en gros
+@end
+L'œil compare très bien des **positions** et des longueurs, mal des angles et des surfaces, très mal des volumes. D'où : jamais de 3D.
+## Nettoyer
+- Le titre donne la **conclusion**, pas le sujet.
+- Tout en gris, **une** couleur pour ce qui compte.
+- Étiquettes sur les courbes plutôt qu'une légende.
+- Enlève grille, cadre et décor, un par un. Arrête quand il manque quelque chose.
+? Deux disques, l'un vaut le double. Comment les dessiner ? | Surface double, donc rayon × 1,41. Mieux : deux barres.
+? Un graphique à deux axes verticaux ? | Danger : en changeant une échelle, on fait croiser les courbes où l'on veut. Fais deux graphiques.
+# schema | Schémas et visuels techniques | Expliquer un robot en une image
+lead: Personne ne lit la notice. Tout le monde regarde le dessin.
+but: Construire un schéma clair et une infographie.
+prep: SVG. Composer.
+@table Type | Montre | Astuce
+Vue éclatée | L'ordre de montage | Les pièces glissent le long d'un axe
+Coupe | L'intérieur | Hachures sur la matière coupée
+Schéma-bloc | Qui parle à qui | Une seule forme par famille
+Pictogramme | Une action | Un verbe, une image
+Suite d'étapes | Un geste | Une étape par image, même angle de vue
+@end
+## Une infographie en cinq temps
+@flow Message::une phrase | Données::vérifiées, sourcées | Croquis::au crayon | Dessin::grille, couleurs | Test::trois secondes
+Le test : montre-la trois secondes, cache-la, demande ce qui reste. Si la réponse n'est pas ton message, recommence le croquis, pas les couleurs.
+## Flèches et légendes
+Des flèches fines, qui ne se croisent pas, toujours dans le même sens de lecture. Texte à côté de l'objet, pas dans une légende à l'autre bout. Numérote si l'ordre compte.
+> **Cite la source** de chaque chiffre, en petit, en bas. Et vérifie le droit d'utiliser chaque image : « trouvée sur Google » n'est pas une licence. Cherche les licences Creative Commons et respecte leurs conditions.
+? Dix-huit flèches se croisent dans ton schéma. Que faire ? | Regrouper des blocs, puis faire deux schémas : une vue d'ensemble, un détail.
+
+@part Calculer l'image | Ce que fait la carte graphique.
+# tracer | Tracer | Quels pixels allumer ?
+lead: Une droite est infiniment fine. Un pixel, non. Il faut choisir, et vite : des milliards de fois par seconde.
+but: Programmer Bresenham et comprendre l'anticrénelage.
+prep: La résolution.
+@sim pixels
+@code 09_tracer.py
+**Bresenham** avance d'un pixel et retient l'erreur : quand elle devient trop grande, il monte d'un cran. Que des entiers. Il tourne encore dans des imprimantes et des machines à commande numérique.
+## Adoucir
+Un pixel à moitié couvert reçoit la moitié de la couleur. En pratique, on prend plusieurs échantillons par pixel, puis la moyenne. La dernière table le montre : avec 16 échantillons, la surface est juste à 0,02 pixel près.
+> L'escalier est un **repliement**, comme celui d'un son mal échantillonné. Même cause : trop de détails pour trop peu de points. Même remède : filtrer avant.
+? Pourquoi une carte graphique dessine-t-elle surtout des triangles ? | Trois points sont toujours dans un même plan, et tester si un pixel est dedans se fait en trois produits.
+# transformer | Transformer | Tourner, déplacer, mettre en perspective
+lead: « Tourne le bras autour de son épaule. » Pour l'ordinateur : déplacer, tourner, remettre en place. Trois matrices, une seule multiplication.
+but: Composer des transformations et projeter un point.
+prep: Un peu de matrices.
+= \begin{pmatrix} x' \\ y' \\ 1 \end{pmatrix} = \begin{pmatrix} \cos\theta & -\sin\theta & t_x \\ \sin\theta & \cos\theta & t_y \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} x \\ y \\ 1 \end{pmatrix}
+Le « 1 » ajouté permet d'écrire un déplacement comme une multiplication. Ce sont les **coordonnées homogènes**, les mêmes qu'en robotique.
+@code 10_transformer.py
+**L'ordre compte.** Et on lit de droite à gauche : la matrice la plus proche du point agit en premier.
+## La perspective
+= u = f\,\frac{X}{Z} \qquad v = f\,\frac{Y}{Z}
+Deux fois plus loin, deux fois plus petit. Toute la 3D est dans cette division par $Z$. Sans elle, on obtient une vue **isométrique**, celle des plans techniques, où les longueurs se mesurent.
+? Agrandir de 2 autour du point (10 ; 10) ? | $T(10,10)\,S(2)\,T(-10,-10)$.
+? Un objet de 1 m à 5 m, focale 1000 pixels ? | 200 pixels.
+# eclairer | Éclairer | Profondeur, lumière, matière
+lead: Un cube bleu uni ressemble à un hexagone. Donne trois bleus à ses trois faces, et il sort de l'écran.
+but: Expliquer le z-buffer et le modèle de Phong.
+prep: Transformer.
+@sim cube
+## Qui est devant ?
+Pour chaque pixel, on garde la **distance** du point dessiné. Un nouveau triangle plus proche ? Il remplace. Plus loin ? On l'ignore. C'est le **z-buffer** : naïf, gourmand en mémoire, et partout depuis trente ans.
+## Quelle lumière ?
+= I = \underbrace{k_a}_{\text{ambiante}} + \underbrace{k_d\,(\vec n \cdot \vec l)}_{\text{diffuse}} + \underbrace{k_s\,(\vec n \cdot \vec h)^{m}}_{\text{reflet}}
+$\vec n$ est la direction perpendiculaire à la surface, $\vec l$ celle de la lampe, $\vec h$ le milieu entre la lampe et l'œil. La craie n'a que du diffus. Le plastique a un reflet large, le chrome un reflet serré ($m$ grand).
+## Deux façons de faire
+@table   | Rastérisation | Lancer de rayons
+On part | Des triangles | Des pixels
+Vitesse | Très rapide | Lente
+Reflets, ombres douces | À truquer | Naturels
+Emploi | Jeux, simulateurs, RViz | Films, architecture, [Blender](https://yann99-pnj.github.io/formation-blender-3d-vr/)
+@end
+? Une face regarde à l'opposé de la lampe. Que vaut le diffus ? | Le produit est négatif : on met zéro. Il reste l'ambiante.
+? Deux faces exactement à la même distance scintillent. Pourquoi ? | Les arrondis du z-buffer font gagner l'une ou l'autre au hasard. On les écarte d'un millimètre.
+
+@part Projets | Trois objets finis, à refaire à ta façon.
+# identite | Projet 1 : une identité | Logo, couleurs, règles
+lead: Le club de robotique a besoin d'un logo. Il ira sur un t-shirt, un tampon, une icône de 16 pixels et un robot.
+but: Dessiner un logo vectoriel et sa charte d'une page.
+prep: SVG. Lisible par tous.
+@code projet1_identite.py
+@img charte.svg | La charte tient sur une page : versions, couleurs, espace libre, tailles, version à une couleur.
+Le signe vient du nom : une roue qui avance. Une grille de 48, un seul trait, un seul détail d'accent.
+La mesure du contraste donne les règles d'emploi : l'accent orange n'écrit **jamais** sur du blanc.
+## À toi
+- Dix croquis au crayon, petits et rapides. Garde les deux meilleurs.
+- Dessine le signe en noir seul. S'il ne marche pas en noir, il ne marchera pas.
+- Choisis une couleur de départ, laisse le programme calculer les autres.
+- Teste à 16 pixels.
+- Vérifie que rien de trop proche n'existe : recherche par image, et base des marques de l'OMPIC au Maroc.
+**Réussi si** un ami le redessine de mémoire, à peu près.
+# affiche | Projet 2 : une affiche | Du fichier au papier
+lead: Journée portes ouvertes. Une A3 dans un couloir, lue en marchant.
+but: Livrer un PDF que l'imprimeur accepte.
+prep: Pour l'imprimeur. Composer.
+@code projet2_affiche.py
+@img affiche.webp | Le fichier complet : la couleur dépasse de 3 mm, les traits indiquent où couper.
+Trois niveaux de lecture : le titre à 7 mètres, la date à 4, le lieu à 3. **La phrase du haut invite, elle ne décrit pas** : « Viens voir rouler un robot », pas « Journée portes ouvertes du département ».
+La règle « 3 mètres par centimètre de lettre » est un ordre de grandeur. Imprime un titre et recule : c'est le seul vrai test.
+## À toi
+- Change le texte, puis le dessin. Garde la grille de 11 mm.
+- Imprime en A4, colle au mur, regarde de loin.
+- Télécharge [affiche.pdf](affiche.pdf) et ouvre-le : cherche les zones de coupe.
+**Réussi si** quelqu'un qui passe peut dire quoi, quand et où, sans s'arrêter.
+? Pourquoi si peu de texte ? | On marche. Le reste (programme, plan) va sur une page web, avec un code QR en bas.
+# moteur | Projet 3 : un moteur 3D | Cent lignes, sans bibliothèque
+lead: 496 triangles, une division par la profondeur, une lampe. Et un robot apparaît.
+but: Écrire un rendu complet, du sommet au pixel.
+prep: Transformer. Éclairer.
+@img tour.webp | Trente images calculées par le programme ci-dessous, et par rien d'autre.
+@code projet3_moteur.py
+@flow Sommets::caméra, division par Z | Triangles::dedans ou dehors ? | Profondeur::devant ? | Lumière::diffus, reflet | Moyenne::anticrénelage
+Les roues ont des directions **interpolées** entre les sommets : 28 facettes paraissent rondes. Regarde pourtant leur silhouette, elle reste anguleuse. Le lissage change la lumière, pas la forme.
+Ce programme met une demi-seconde environ par image. Une carte graphique en fait des centaines par seconde, avec des millions de triangles, par la même méthode.
+## À toi
+- Ajoute un mât et une caméra au robot.
+- Déplace la lampe, change l'exposant du reflet de 60 à 5.
+- Ajoute une ombre au sol : projette chaque triangle le long de la lumière sur le plan $z = 0$.
+**Réussi si** tu peux expliquer chaque ligne de la boucle principale.
+? Pourquoi interpoler $1/z$ et pas $z$ ? | Après la perspective, des pas égaux à l'écran ne sont pas égaux dans l'espace. $1/z$, lui, varie en ligne droite à l'écran.
+# examen | Examen corrigé | Dix questions
+lead: Une heure, papier et crayon.
+but: Vérifier que tout est acquis.
+prep: Toute la formation.
+? 1. Cite les quatre règles de composition. | Contraste, alignement, proximité, répétition.
+? 2. Pixels pour un A2 (420 × 594 mm) à 200 ppp ? | 3307 × 4677.
+? 3. Quel format : logo ? photo web ? capture d'écran ? | SVG ; WebP ou JPEG ; PNG.
+? 4. Clartés 0,60 et 0,10 : rapport de contraste ? Suffisant pour un texte ? | $0{,}65/0{,}15 = 4{,}3$. Non, de peu : il faut 4,5.
+? 5. $P_0 = (0,0)$, $P_1 = (0,8)$, $P_2 = (8,8)$, $P_3 = (8,0)$. Point à $t = 0{,}5$ ? | $(4 ; 6)$.
+? 6. À quoi sert le fond perdu ? | À éviter un liseré blanc quand la coupe est décalée.
+? 7. Une barre part de 90 pour comparer 92 et 96. Quel effet ? | La seconde paraît trois fois plus haute, pour un écart réel de 4 %.
+? 8. Tourner de 90° puis avancer de 3 en x : où va (1 ; 0) ? | (0 ; 1), puis (3 ; 1).
+? 9. $\vec n \cdot \vec l = 0{,}5$. Quel angle ? Quelle part de lumière diffuse ? | 60°, la moitié.
+? 10. Un client veut « le logo plus gros ». Que réponds-tu ? | Demande ce qui ne va pas. Souvent, il manque du vide autour, ou du contraste. Montre les deux versions.
+# memo | Mémo | Règles, formules, vocabulaire
+lead: À punaiser près de l'écran.
+but: Retrouver vite une règle ou un mot anglais.
+prep: Rien.
+@table Réglage | Valeur
+Longueur de ligne | 45 à 75 signes
+Interligne | 1,4 à 1,6
+Polices | 2 au plus
+Couleurs | 60 / 30 / 10
+Contraste | 4,5 texte ; 3 titres
+Impression | 300 ppp, 3 mm de fond perdu, CMJN
+Encre totale | moins de 300 %
+Cercle de Bézier | poignée = 0,5523 × rayon
+Pixels | mm ÷ 25,4 × ppp
+Perspective | $u = fX/Z$
+@end
+@table Français | Anglais
+Fond perdu | bleed
+Interligne | line height, leading
+Approche de paire | kerning
+Détourage | cut-out, masking
+Calque | layer
+Mode de fusion | blend mode
+Dégradé | gradient
+Épreuve | proof
+Anticrénelage | anti-aliasing
+Rastérisation | rasterization
+Tampon de profondeur | z-buffer, depth buffer
+Lancer de rayons | ray tracing
+Maquette | mockup, wireframe
+@end
+@table Avant de livrer | Oui ?
+Un seul élément domine |
+Lisible en noir et blanc |
+Relu par quelqu'un d'autre |
+Droits des images et des polices vérifiés |
+Fichier source conservé |
+@end

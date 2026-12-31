@@ -1,0 +1,15 @@
+"""Déplacer, tourner, agrandir : tout est une matrice, et l'ordre compte."""
+import numpy as np
+np.set_printoptions(precision=2, suppress=True)
+def T(x, y): return np.array([[1, 0, x], [0, 1, y], [0, 0, 1.]])
+def R(d): a = np.radians(d); return np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])
+def S(k): return np.diag([k, k, 1.])
+coin = np.array([10, 0, 1.])
+print("Le point (10 ; 0) :")
+print("  tourner de 90 degrés puis avancer de 50 :", (T(50, 0) @ R(90) @ coin)[:2]+0)
+print("  avancer de 50 puis tourner de 90 degrés :", (R(90) @ T(50, 0) @ coin)[:2]+0)
+c = T(30, 20) @ R(90) @ T(-30, -20)
+print("  tourner autour du point (30 ; 20)       :", (c @ coin)[:2])
+print("\nLa même chose en SVG : matrix(" + " ".join(f"{v:.0f}" for v in (c[0, 0], c[1, 0], c[0, 1], c[1, 1], c[0, 2], c[1, 2])) + ")")
+print("\nPerspective : un poteau de 2 m, caméra de focale 800 pixels")
+for z in (2, 4, 8, 16): print(f"  à {z:2d} m : {800*2/z:5.0f} pixels de haut")
